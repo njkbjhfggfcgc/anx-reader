@@ -5,6 +5,7 @@ import 'package:anx_reader/service/ai/prompt_generate.dart';
 import 'package:anx_reader/service/ai/index.dart';
 import 'package:anx_reader/service/config/config_item.dart';
 import 'package:anx_reader/service/translate/index.dart';
+import 'package:anx_reader/utils/get_current_language_code.dart';
 import 'package:anx_reader/widgets/ai/ai_stream.dart';
 import 'package:flutter/material.dart';
 
@@ -28,15 +29,16 @@ class AiTranslateProvider extends TranslateServiceProvider {
     String? contextText,
     bool isFullText = false,
   }) {
+    final effectiveTo = resolveEffectiveTargetLang(to);
     final prompt = isFullText
         ? generatePromptFullTextTranslate(
             text,
-            mapLanguageCode(to),
+            mapLanguageCode(effectiveTo),
             mapLanguageCode(from),
           )
         : generatePromptTranslate(
             text,
-            mapLanguageCode(to),
+            mapLanguageCode(effectiveTo),
             mapLanguageCode(from),
             contextText: contextText,
           );
@@ -55,16 +57,17 @@ class AiTranslateProvider extends TranslateServiceProvider {
     String? contextText,
     bool isFullText = false,
   }) async* {
+    final effectiveTo = resolveEffectiveTargetLang(to);
     try {
       final payload = isFullText
           ? generatePromptFullTextTranslate(
               text,
-              mapLanguageCode(to),
+              mapLanguageCode(effectiveTo),
               mapLanguageCode(from),
             )
           : generatePromptTranslate(
               text,
-              mapLanguageCode(to),
+              mapLanguageCode(effectiveTo),
               mapLanguageCode(from),
               contextText: contextText,
             );

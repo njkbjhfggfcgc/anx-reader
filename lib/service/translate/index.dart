@@ -10,6 +10,7 @@ import 'package:anx_reader/service/translate/google_api.dart';
 import 'package:anx_reader/service/translate/microsoft_api.dart';
 import 'package:anx_reader/service/translate/web_view.dart';
 import 'package:anx_reader/utils/env_var.dart';
+import 'package:anx_reader/utils/get_current_language_code.dart';
 import 'package:anx_reader/utils/log/common.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -196,7 +197,7 @@ Widget translateText(String text,
     {TranslateService? service, String? contextText}) {
   service ??= Prefs().translateService;
   final from = Prefs().translateFrom;
-  final to = Prefs().translateTo;
+  final to = resolveEffectiveTargetLang(Prefs().translateTo);
 
   return service.provider.translate(
     text,
@@ -224,7 +225,7 @@ Future<String> translateTextOnly(String text,
     {TranslateService? service, String? contextText}) async {
   service ??= Prefs().translateService;
   final from = Prefs().translateFrom;
-  final to = Prefs().translateTo;
+  final to = resolveEffectiveTargetLang(Prefs().translateTo);
 
   return await service.provider.translateTextOnly(
     text,

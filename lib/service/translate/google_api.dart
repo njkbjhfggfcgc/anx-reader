@@ -2,6 +2,7 @@ import 'package:anx_reader/enums/lang_list.dart';
 import 'package:anx_reader/l10n/generated/L10n.dart';
 import 'package:anx_reader/service/config/config_item.dart';
 import 'package:anx_reader/service/translate/index.dart';
+import 'package:anx_reader/utils/get_current_language_code.dart';
 import 'package:anx_reader/utils/log/common.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -50,10 +51,11 @@ class GoogleApiTranslateProvider extends TranslateServiceProvider {
 
       yield "...";
 
+      final effectiveTo = resolveEffectiveTargetLang(to);
       final params = {
         'key': apiKey,
         'q': text,
-        'target': mapLanguageCode(to),
+        'target': mapLanguageCode(effectiveTo),
         'format': 'text',
       };
 

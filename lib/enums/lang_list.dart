@@ -54,8 +54,41 @@ enum LangListEnum {
 }
 
 LangListEnum getLang(String code) {
-  if (code == 'auto') return LangListEnum.auto;
+  final trimmed = code.trim();
+  if (trimmed.toLowerCase() == 'auto') return LangListEnum.auto;
 
-  return LangListEnum.values
-      .firstWhere((e) => e.code == code, orElse: () => LangListEnum.english);
+  for (final lang in LangListEnum.values) {
+    if (lang.code == trimmed) return lang;
+  }
+
+  final stripped = trimmed.split(RegExp(r'[.@]')).first;
+  final normalized = stripped.replaceAll('_', '-').toLowerCase();
+  if (normalized == 'zh-tw' ||
+      normalized == 'zh-hk' ||
+      normalized == 'zh-mo' ||
+      normalized.startsWith('zh-hant') ||
+      normalized.startsWith('zh-tw-') ||
+      normalized.startsWith('zh-hk-') ||
+      normalized.startsWith('zh-mo-')) {
+    return LangListEnum.traditionalChinese;
+  }
+  if (normalized == 'zh' || normalized.startsWith('zh-')) {
+    return LangListEnum.simplifiedChinese;
+  }
+  if (normalized == 'nb' ||
+      normalized.startsWith('nb-') ||
+      normalized == 'no' ||
+      normalized.startsWith('no-')) {
+    return LangListEnum.norwegian;
+  }
+
+  final primary = normalized.split('-').first;
+  for (final lang in LangListEnum.values) {
+    final langLower = lang.code.toLowerCase();
+    if (langLower == normalized || langLower == primary) {
+      return lang;
+    }
+  }
+
+  return LangListEnum.english;
 }
